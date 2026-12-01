@@ -1,5 +1,15 @@
 import sys
 import matplotlib.pyplot as plt
+import argparse
+
+parser = argparse.ArgumentParser(
+    description="Run the algorithm using an input and output file."
+)
+
+parser.add_argument("output_file", help="Output filename")
+
+args = parser.parse_args()
+
 
 # Read input
 lines = sys.stdin.read().strip().splitlines()
@@ -43,6 +53,6 @@ plt.legend()
 plt.grid(True)
 
 # Save the graph
-plt.savefig("graph.png", dpi=300, bbox_inches="tight")
+plt.savefig(args.output_file, dpi=300, bbox_inches="tight")
 
-print("Graph saved as graph.png")
+print(f"Graph saved as {args.output_file}")

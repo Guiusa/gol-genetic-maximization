@@ -4,11 +4,12 @@
 /*
   Generates a randomized grid (half 0s, half 1s)
 */
-int randGen(short ROWS, short COLUMNS, short **grid) {
+int randGen(short ROWS, short COLUMNS, short **grid, double ALIVEFACTOR) {
   int alive = 0 ;
   for(int i = 1; i<ROWS-1; i++){
     for(int j = 1; j<COLUMNS-1; j++){
-      if (rand()%2) {
+      double randFloat = (double)rand() / (double)RAND_MAX;
+      if (randFloat < ALIVEFACTOR) {
         grid[i][j] = 1 ;
         alive ++ ;
       } else grid[i][j] = 0 ;
@@ -90,8 +91,8 @@ int mutateGrid(short ROWS, short COLUMNS, double REPFACTOR, short **grid) {
   double fac = REPFACTOR ;
   int mutations = fac * ROWS * COLUMNS ;
   for(int m = 0; m<mutations; m++){
-    int mi = rand() % ROWS ;
-    int mj = rand() % COLUMNS ;
+    int mi = 1 + rand() % (ROWS - 2);
+    int mj = 1 + rand() % (COLUMNS - 2) ;
     grid[mi][mj] = rand() % 2 ;
   }
   return mutations ;

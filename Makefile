@@ -13,6 +13,12 @@ $(TARGET): $(OBJS)
 %.o: %.c struct.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
+verbose:
+	$(CC) $(CFLAGS) -c -o main.o main.c -DVERBOSE
+
+$(TARGET)verbose: $(OBJS) verbose
+	$(CC) $(CFLAGS) -o $@ $(OBJS)
+
 clean:
 	rm -f $(OBJS)
 

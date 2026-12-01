@@ -36,19 +36,21 @@ void printNumbGrid(short ROWS, short COLUMNS, short **grid){
   }
 }
 
-void writeLogHeader(short ROWS, short COLUMNS, short goliter) {
+void writeLogHeader(char filename[100], short ROWS, short COLUMNS, short goliter) {
   char path[100] ;
-  strcpy(path, LOGDIR) ;
-  strcat(path, "banana") ;
+  strcpy(path, LOGBESTPREF) ;
+  strcat(path, filename) ;
+  strcat(path, LOGEXT) ;
   FILE *ptr = fopen(path, "w") ;
   fprintf(ptr, "%d %d %d\n", ROWS, COLUMNS, goliter) ;
   fclose(ptr) ;
 }
 
-void logBest(short ROWS, short COLUMNS, short **grid) {
+void logBest(char filename[100], short ROWS, short COLUMNS, short **grid) {
   char path[100] ;
-  strcpy(path, LOGDIR) ;
-  strcat(path, "banana") ;
+  strcpy(path, LOGBESTPREF) ;
+  strcat(path, filename) ;
+  strcat(path, LOGEXT) ;
   FILE *ptr = fopen(path, "a") ;
   for (int i = 0; i<ROWS; i++)
     for(int j = 0; j<COLUMNS; j++)
@@ -57,20 +59,22 @@ void logBest(short ROWS, short COLUMNS, short **grid) {
   fclose(ptr) ;
 }
 
-void writeGenDataLogHeader(int rounds) {
+void writeGenDataLogHeader(char filename[100], int rounds) {
   char path[100] ;
-  strcpy(path, LOGDIR) ;
-  strcat(path, GRAPHLOG) ;
+  strcpy(path, GRAPHLOGPREF) ;
+  strcat(path, filename) ;
+  strcat(path, LOGEXT) ;
   FILE *ptr = fopen(path, "w") ;
 
   fprintf(ptr, "%d\n", rounds) ;
   fclose(ptr) ;
 }
 
-void logGenData(int best, int worst, int mean){
+void logGenData(char filename[100], int best, int worst, int mean){
   char path[100] ;
-  strcpy(path, LOGDIR) ;
-  strcat(path, GRAPHLOG) ;
+  strcpy(path, GRAPHLOGPREF) ;
+  strcat(path, filename) ;
+  strcat(path, LOGEXT) ;
   FILE *ptr = fopen(path, "a") ;
 
   fprintf(ptr, "%d %d %d\n", best, worst, mean) ;

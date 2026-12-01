@@ -78,7 +78,25 @@ def step(grid):
     return new
 
 
-def unique_bests(grids):
+def limit_individuals(individuals, maximum=10):
+    if len(individuals) <= maximum:
+        return individuals
+
+    if maximum < 2:
+        raise ValueError(
+            "Maximum must be at least 2 to preserve first and last individuals."
+        )
+
+    indices = np.linspace(
+        0,
+        len(individuals) - 1,
+        num=maximum,
+        dtype=int
+    )
+
+    return [individuals[i] for i in indices]
+
+def unique_bests(grids, indLimit=None):
     """Collapses consecutive identical individuals.
 
     Returns a list of (first_gen, last_gen, grid): the generation where this
@@ -90,7 +108,11 @@ def unique_bests(grids):
             runs[-1][1] = gen
         else:
             runs.append([gen, gen, g])
-    return [tuple(r) for r in runs]
+
+    individuals = [tuple(r) for r in runs]
+    if (indLimit is not None):
+        return limit_individuals(individuals, indLimit)
+    return individuals
 
 
 def frames(runs, steps, hold):
@@ -131,6 +153,12 @@ def main():
     p.add_argument("--every", type=int, default=1,
                    help="show every Nth distinct best individual")
     p.add_argument("--dpi", type=int, default=100)
+    p.add_argument(
+        "--maxIndividuals",
+        type=int,
+        default=None,
+        help="Maximum number of individuals to animate (first and last included)"
+    )
     args = p.parse_args()
 
     if args.output:
@@ -142,7 +170,7 @@ def main():
     if not grids:
         sys.exit("no individuals found in log")
     n_gens = len(grids)
-    runs = unique_bests(grids)
+    runs = unique_bests(grids, args.maxIndividuals)
     n_unique = len(runs)
     numbered = [(i + 1, r) for i, r in enumerate(runs)
                 if r[0] >= args.start and (args.end is None or r[0] < args.end)]
